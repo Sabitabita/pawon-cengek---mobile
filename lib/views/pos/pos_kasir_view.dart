@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/pos_viewmodel.dart';
 import '../../viewmodels/inventory_viewmodel.dart';
@@ -76,10 +77,15 @@ class PosKasirView extends StatelessWidget {
                   child: ListTile(
                     leading: CircleAvatar(
                       backgroundColor: Colors.deepOrange.shade100,
-                      child: const Icon(Icons.fastfood, color: Colors.deepOrange),
+                      child: const Icon(
+                        Icons.fastfood,
+                        color: Colors.deepOrange,
+                      ),
                     ),
-                    title: Text(menu.namaMenu,
-                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                    title: Text(
+                      menu.namaMenu,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
                     subtitle: Text('${menu.kategori} • Rp ${menu.harga}'),
                     trailing: ElevatedButton(
                       onPressed: () => posVm.tambahKeKeranjang(menu),
@@ -98,9 +104,10 @@ class PosKasirView extends StatelessWidget {
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                    color: Colors.black.withOpacity(0.08),
-                    blurRadius: 8,
-                    offset: const Offset(0, -2))
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 8,
+                  offset: const Offset(0, -2),
+                ),
               ],
             ),
             child: Column(
@@ -111,13 +118,15 @@ class PosKasirView extends StatelessWidget {
                     height: 80,
                     child: ListView(
                       children: posVm.itemKeranjang
-                          .map((item) => Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text('${item.namaMenu} x${item.jumlahPorsi}'),
-                                  Text('Rp ${item.subtotal}'),
-                                ],
-                              ))
+                          .map(
+                            (item) => Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text('${item.namaMenu} x${item.jumlahPorsi}'),
+                                Text('Rp ${item.subtotal}'),
+                              ],
+                            ),
+                          )
                           .toList(),
                     ),
                   ),
@@ -125,13 +134,21 @@ class PosKasirView extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Total Bayar:',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                    Text('Rp ${posVm.totalBayar}',
-                        style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.deepOrange)),
+                    const Text(
+                      'Total Bayar:',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      'Rp ${posVm.totalBayar}',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.deepOrange,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 10),
@@ -151,7 +168,8 @@ class PosKasirView extends StatelessWidget {
                             : () async {
                                 final msg = await posVm.prosesPembayaran(
                                   metode: 'Cash',
-                                  kasirId: authVm.currentUser?.userId ?? 'USR-KASIR',
+                                  kasirId:
+                                      authVm.currentUser?.userId ?? 'USR-KASIR',
                                 );
                                 if (!context.mounted) return;
                                 // Potong stok otomatis & cek notifikasi stok rendah
@@ -179,7 +197,8 @@ class PosKasirView extends StatelessWidget {
                             : () async {
                                 final msg = await posVm.prosesPembayaran(
                                   metode: 'QRIS',
-                                  kasirId: authVm.currentUser?.userId ?? 'USR-KASIR',
+                                  kasirId:
+                                      authVm.currentUser?.userId ?? 'USR-KASIR',
                                 );
                                 if (!context.mounted) return;
                                 await context
