@@ -15,3 +15,4 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+- **Pengujian & Profiling (Putri Adillah):** Verifikasi LBS GPS, Accelerometer (shake-to-refresh), Telephony supplier, notifikasi stok rendah, serta profiling baterai & perbaikan bug UI selesai.
